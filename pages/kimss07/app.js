@@ -11,9 +11,9 @@ const API_BASE_URL = "https://apis.data.go.kr/B551982/pbdo_v2/inf_101_00010001_v
 const API_PARAMS = {
   // 필요 시 공공데이터포털 명세의 필수 파라미터 추가
   pageNo: "1", 
-  numOfRows: "10",
-  _type: "json",
-  lcgvmnInstCd : "1100000000"
+  numOfRows: "100",
+  //_type: "json",
+  lcgvmnInstCd : "3000000000"
 };
 const RESPONSE_FORMAT = "json"; // "json" 또는 "xml"
 
