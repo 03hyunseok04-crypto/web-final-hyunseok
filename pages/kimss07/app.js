@@ -5,18 +5,30 @@
 
 let allStations = [];
 
-const API_BASE_URL = "https://apis.data.go.kr/B551982/pbdo_v2/inf_101_00010001_v2";
+const API_BASE_URL = "https://apis.data.go.kr/B551982/pbdo_v2/inf_101_00010002_v2";
 const API_PARAMS = {
   pageNo: "1",
   numOfRows: "100",
+  type: "JSON",
   lcgvmnInstCd: "3000000000"
 };
 
-// 실제 응답 항목의 키 이름으로 맞춰 주세요.
 const FIELD_MAP = {
-  nameKeys: ["stationName", "rentNm", "fcltyNm", "title", "name"],
-  addrKeys: ["stationAddr1", "addr", "addr1", "roadAddr", "lnmAddr"],
-  countKeys: ["parkingBikeTotCnt", "rackTotCnt", "bikeCnt", "totCnt"]
+  nameKeys: ["rntstnNm", "stationName", "rentNm", "fcltyNm", "title", "name"],
+  addrKeys: ["lcgvmnInstNm", "stationAddr1", "addr", "roadAddr", "lnmAddr"],
+  countKeys: [
+    "cnt",
+    "bcyclCnt",
+    "availCnt",
+    "prkCnt",
+    "rntPosblCo",
+    "bcyclCo",
+    "boyvlTpkotNoos",
+    "parkingBikeTotCnt",
+    "rackTotCnt",
+    "bikeCnt",
+    "totCnt"
+  ]
 };
 
 function buildApiUrl(key) {
@@ -28,35 +40,97 @@ function buildApiUrl(key) {
   return API_BASE_URL + sep + parts.join("&");
 }
 
-function extractRows(res) {
-  // console.log(data)로 확인한 배열 경로가 있다면 여기에 추가하세요.
-  const list =
-    res?.response?.body?.items?.item ??
-    res?.body?.items?.item ??
-    res?.items?.item ??
-    res?.items ??
-    res?.data?.items ??
-    res?.data ??
-    [];
-
-  if (Array.isArray(list)) {
-    return list;
+function toArrayRows(candidate) {
+  if (!candidate) {
+    return [];
   }
-  return list ? [list] : [];
+  if (Array.isArray(candidate)) {
+    return candidate;
+  }
+  if (typeof candidate === "object") {
+    if (Array.isArray(candidate.item)) {
+      return candidate.item;
+    }
+    if (candidate.item && typeof candidate.item === "object") {
+      return [candidate.item];
+    }
+    if (Array.isArray(candidate.items)) {
+      return candidate.items;
+    }
+    if (Array.isArray(candidate.list)) {
+      return candidate.list;
+    }
+    if (Array.isArray(candidate.rows)) {
+      return candidate.rows;
+    }
+    const values = Object.values(candidate);
+    const firstArray = values.find((v) => Array.isArray(v));
+    if (firstArray) {
+      return firstArray;
+    }
+    if (Object.keys(candidate).length > 0 && !("resultCode" in candidate) && !("totalCount" in candidate)) {
+      return [candidate];
+    }
+  }
+  return [];
+}
+
+function extractRows(res) {
+  if (!res || typeof res !== "object") {
+    return [];
+  }
+
+  const candidates = [
+    res.response?.body?.items?.item,
+    res.response?.body?.items,
+    res.response?.body,
+    res.body?.items?.item,
+    res.body?.items,
+    res.body?.list,
+    res.body?.data,
+    res.body,
+    res.items?.item,
+    res.items,
+    res.data?.items,
+    res.data,
+    res
+  ];
+
+  for (const c of candidates) {
+    const rows = toArrayRows(c);
+    if (rows.length > 0) {
+      return rows;
+    }
+  }
+  return [];
 }
 
 function pickFirstValue(row, keys, fallback) {
+  if (!row || typeof row !== "object") {
+    return fallback;
+  }
   for (const k of keys) {
-    if (row && row[k] !== undefined && row[k] !== null && String(row[k]).trim() !== "") {
+    if (row[k] !== undefined && row[k] !== null && String(row[k]).trim() !== "") {
       return String(row[k]).trim();
     }
   }
   return fallback;
 }
 
+function getSearchInput() {
+  return (
+    document.getElementById("bike-filter") ||
+    document.querySelector('input[type="search"], input[type="text"]')
+  );
+}
+
 function renderStations(rows) {
   const result = document.getElementById("result");
-  const filterInput = document.getElementById("bike-filter");
+  if (!result) {
+    return;
+  }
+
+  const filterInput = getSearchInput();
   const keyword = filterInput ? filterInput.value.trim().toLowerCase() : "";
 
   const targets = keyword
@@ -106,9 +180,12 @@ async function loadPlusOne() {
   }
 }
 
-const bikeFilterInput = document.getElementById("bike-filter");
+const bikeFilterInput = getSearchInput();
 if (bikeFilterInput) {
   bikeFilterInput.addEventListener("input", () => {
+    renderStations(allStations);
+  });
+  bikeFilterInput.addEventListener("change", () => {
     renderStations(allStations);
   });
 }
