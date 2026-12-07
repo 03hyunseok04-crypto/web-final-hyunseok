@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>그날의 영화표</title>
+  <link rel="stylesheet" href="../../common.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 공용 헤더: common.js가 채웁니다(받는 사람의 사이트에서는 그 사람의 서비스 이름과 메뉴) -->
+  <header id="site-header"></header>
+
+  <main class="ticket-page">
+    <h1>그날의 영화표</h1>
+    <p class="ticket-intro">영화는 끝났지만, 오늘의 장면은 남으니까.</p>
+
+    <div class="ticket-layout">
+      <div class="ticket-controls">
+        <form id="movie-search" class="ticket-fields">
+          <label for="q">영화 제목</label>
+          <div class="ticket-search-row">
+            <input id="q" type="search" placeholder="내가 본 영화 검색" maxlength="100" required>
+            <button type="submit">검색</button>
+          </div>
+        </form>
+
+        <!-- 결과 칸: app.js가 API 결과를 넣습니다(상태 문구는 setState가 이 바로 위에 넣음) -->
+        <section id="result" class="result" aria-label="영화 검색 결과" hidden></section>
+
+        <div class="ticket-fields ticket-details">
+          <label for="watched-date">관람 날짜</label>
+          <input id="watched-date" type="date" min="1888-01-01" max="9999-12-31" required>
+          <label for="short-review">한 줄 감상 <span>(선택)</span></label>
+          <input id="short-review" type="text" maxlength="120" placeholder="오늘 기억하고 싶은 장면">
+        </div>
+      </div>
+
+      <section class="ticket-preview" aria-labelledby="preview-title">
+        <h2 id="preview-title">스토리 미리보기</h2>
+        <canvas id="ticket" width="1080" height="1920" role="img" aria-label="관람 인증 영화표 미리보기"></canvas>
+        <button type="button" id="save-ticket" disabled>영화표 이미지 저장</button>
+        <p id="ticket-status" role="status"></p>
+      </section>
+    </div>
+  </main>
+
+  <!-- 공용 푸터: common.js가 TMDB 고지를 채우고, 아래 출처 한 줄은 그대로 남습니다 -->
+  <footer id="site-footer">
+    <p>자료 출처: API 이름(제공기관)</p>
+  </footer>
+
+  <!-- 공용 파일은 맨 위 폴더의 것을 ../../로 부릅니다(내 폴더에 복사하지 않음). 키는 내 폴더의 keys.js -->
+  <script src="../../config.js"></script>
+  <script src="keys.js"></script>
+  <script src="../../common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

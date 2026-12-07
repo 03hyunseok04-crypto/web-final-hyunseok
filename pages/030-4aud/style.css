@@ -1,0 +1,182 @@
+/* style.css : 이 플러스원 페이지만의 모양(../../common.css 다음에 읽혀 덮어씀).
+   공용 파일(common.css)과 다른 폴더의 파일은 고치지 않습니다. */
+
+/* 결과 칸 */
+.result {
+  padding: 16px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.ticket-page {
+  --ticket-ink: #482c29;
+  --ticket-muted: #745550;
+  --ticket-rose: #803d49;
+  --ticket-edge: #dec7bb;
+  color: var(--ticket-ink);
+  padding-top: clamp(24px, 6vw, 56px);
+}
+
+.ticket-page h1 {
+  margin: 0;
+  font: 700 clamp(2rem, 6vw, 3.6rem)/1.2 Georgia, "Noto Serif CJK KR", "Batang", serif;
+}
+
+.ticket-intro {
+  color: var(--ticket-muted);
+  margin: 10px 0 28px;
+}
+
+.ticket-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  gap: clamp(18px, 4vw, 44px);
+  align-items: start;
+}
+
+.ticket-controls,
+.ticket-preview {
+  min-width: 0;
+  padding: clamp(16px, 4vw, 30px);
+  border: 1px solid var(--ticket-edge);
+  border-radius: 14px;
+  background: #fcf6ee;
+}
+
+.ticket-fields {
+  display: grid;
+  gap: 8px;
+}
+
+.ticket-fields label {
+  font-weight: 700;
+}
+
+.ticket-fields label span {
+  color: var(--ticket-muted);
+  font-weight: 400;
+}
+
+.ticket-details {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--ticket-edge);
+}
+
+.ticket-details label:not(:first-child) {
+  margin-top: 8px;
+}
+
+.ticket-search-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.ticket-page input,
+.ticket-page button {
+  min-height: 44px;
+  border-radius: 7px;
+  font: inherit;
+}
+
+.ticket-page input {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  color: var(--ticket-ink);
+  border: 1px solid var(--ticket-edge);
+  background: #fffdfa;
+}
+
+.ticket-page button {
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  background: var(--ticket-rose);
+  color: white;
+  cursor: pointer;
+}
+
+.ticket-page button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.ticket-page :focus-visible {
+  outline: 2px solid var(--ticket-rose);
+  outline-offset: 3px;
+}
+
+.ticket-page .result {
+  display: grid;
+  gap: 6px;
+  max-height: 270px;
+  overflow: auto;
+  margin-top: 12px;
+  padding: 8px;
+}
+
+.ticket-page .result[hidden] {
+  display: none;
+}
+
+.ticket-page .ticket-movie {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  color: var(--ticket-ink);
+  background: #fffdfa;
+  border-color: var(--ticket-edge);
+}
+
+.ticket-page .ticket-movie[aria-pressed="true"] {
+  background: #f5e1dc;
+  border-color: var(--ticket-rose);
+}
+
+.ticket-movie img {
+  flex: none;
+  width: 32px;
+  height: 48px;
+  object-fit: cover;
+}
+
+.ticket-preview {
+  display: grid;
+  justify-items: center;
+  background: #f1e0db;
+}
+
+.ticket-preview h2 {
+  font-size: 1rem;
+  margin: 0 0 14px;
+}
+
+#ticket {
+  display: block;
+  width: min(100%, 320px);
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 10px 22px #482c2929;
+}
+
+#save-ticket {
+  margin-top: 16px;
+}
+
+#ticket-status {
+  margin: 8px 0 0;
+  min-height: 1.4em;
+  font-size: 0.875rem;
+  color: var(--ticket-muted);
+  text-align: center;
+}
+
+@media (max-width: 680px) {
+  .ticket-layout {
+    grid-template-columns: 1fr;
+  }
+}
