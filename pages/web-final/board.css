@@ -1,0 +1,139 @@
+/* board.css : 보드(index.html) 전용 모양입니다.
+   지금은 수수한 기본 모양입니다. #1의 카드와 격자 디자인으로 바꿔 쓰세요(.card, .badge, .poster-fallback 등). */
+
+/* 도구 막대: 검색창, 정렬 상자, 편수와 찜 개수, 찜 모두 지우기. 좁은 화면에서는 줄을 바꿈 */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 10px 0 16px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.toolbar > input[type="search"] {
+  flex: 1 1 200px;
+  min-width: 0;
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #ffffff;
+  color: #222222;
+}
+
+.toolbar > label {
+  margin-left: auto;
+  font-size: 0.85rem;
+}
+
+.toolbar select,
+.toolbar button {
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #ffffff;
+  color: #222222;
+  cursor: pointer;
+}
+
+.toolbar .count {
+  margin: 0;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 599px) {
+  .toolbar > label {
+    margin-left: 0;
+  }
+  .toolbar select {
+    flex: 1 1 100px;
+  }
+}
+
+/* 카드 격자: 칸 너비 150px 이상, 화면이 넓어지면 열 수가 늘어남(360px에서 가로 스크롤 없음) */
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
+  gap: 12px;
+}
+
+/* 카드 한 장(카드를 누르면 상세로 이동, ♥는 찜) */
+.card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: inherit;
+  cursor: pointer;
+}
+
+.card:hover {
+  border-color: var(--accent);
+}
+
+.card .info {
+  position: relative;
+  padding: 8px 10px 10px;
+}
+
+.card .info h3 {
+  margin: 0 0 2px;
+  padding-right: 24px;
+  overflow: hidden;
+  font-size: 1rem;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card .info .year {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* 평점 배지(포스터 오른쪽 위) */
+.badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--badge);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* 평점 8 이상(hot) */
+.card.hot .badge {
+  background: #ff5a5f;
+  color: #ffffff;
+}
+
+/* 찜 버튼: 평소에는 회색, 찜하면 빨간색(색을 직접 적어 theme.css 없이도 보임) */
+.like {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  border: none;
+  background: none;
+  color: #9aa3b2;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.like:hover {
+  transform: scale(1.15);
+}
+
+.like.liked {
+  color: #e11d48;
+}

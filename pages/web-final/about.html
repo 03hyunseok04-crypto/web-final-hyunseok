@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>고지</title>
+  <link rel="stylesheet" href="common.css">
+</head>
+<body>
+  <!-- 공용 헤더: common.js가 채웁니다 -->
+  <header id="site-header"></header>
+
+  <main>
+    <h1>고지</h1>
+
+    <section>
+      <h2>출처와 라이선스</h2>
+      <p>This product uses the TMDB API but is not endorsed or certified by TMDB. (<a href="https://www.themoviedb.org" target="_blank" rel="noopener">https://www.themoviedb.org</a>)</p>
+      <ul>
+        <li>영화 목록, 검색, 상세 정보: TMDB(The Movie Database). 비상업적 교육용 무료 키로 이용합니다.</li>
+        <li>일별 박스오피스: KOBIS(영화진흥위원회 영화관입장권 통합전산망, <a href="https://www.kobis.or.kr" target="_blank" rel="noopener">https://www.kobis.or.kr</a>) 오픈API.</li>
+        <li>플러스원 "주변 영화관 찾기": 카카오 로컬 API(제공기관: 카카오, 카카오 개발자 이용 약관에 따라 이용). 지도는 OpenStreetMap(© OpenStreetMap contributors, ODbL 라이선스).</li>
+        <li>포스터 사진은 TMDB의 이미지 주소(image.tmdb.org)에서 불러옵니다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>키 관리 방법</h2>
+      <ul>
+        <li>키는 keys.js에 적어 저장소에 함께 올립니다(공개). 브라우저가 부르는 키는 어떻게 해도 배포 사이트에서 보이기 때문입니다. 플러스원 페이지의 키는 pages-keys.js에 있습니다.</li>
+        <li>그래서 무료 교육용 키만 씁니다. 결제 정보가 연결된 키, 비밀번호, 토큰은 넣지 않았고, 학기가 끝나면 재발급을 권장합니다.</li>
+        <li>실서비스라면 키를 브라우저에 보내지 않고 서버(백엔드, 서버리스 함수)가 쥐고 대신 호출합니다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>입력값의 행방</h2>
+      <ul>
+        <li>검색어는 TMDB 요청 주소에 담겨 TMDB로 가고, 이 사이트에는 저장되지 않습니다.</li>
+        <li>박스오피스는 어제 날짜만 KOBIS로 보냅니다. 포스터를 찾을 때 영화 제목과 개봉 연도를 TMDB로 보냅니다.</li>
+        <li>플러스원에 입력한 지역 이름은 카카오 로컬 API 요청 주소에 담겨 카카오로 가고, 이 사이트에는 저장되지 않습니다. 지도는 영화관 좌표만 OpenStreetMap으로 보냅니다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>저장값 지우는 법</h2>
+      <p>찜은 이 브라우저의 localStorage(final-liked)에만 있고, 첫 화면의 "찜 모두 지우기" 버튼으로 지웁니다. 플러스원 페이지는 브라우저에 저장하는 값이 없습니다.</p>
+    </section>
+  </main>
+
+  <!-- 공용 푸터: common.js가 채웁니다 -->
+  <footer id="site-footer"></footer>
+
+  <script src="config.js"></script>
+  <script src="keys.js"></script>
+  <script src="sample.js"></script>
+  <script src="common.js"></script>
+</body>
+</html>

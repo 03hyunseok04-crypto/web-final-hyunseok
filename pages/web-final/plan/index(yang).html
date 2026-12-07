@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!--
+  기말 프로젝트 기획서 : web-final/plan/index.html
+  그림 파일(call.png, console.png, sketch-board.jpg, sketch-plusone.jpg)은 이 index.html과 같은 plan 폴더에 넣습니다.
+  파일 이름이 src와 똑같으면 저절로 보입니다(대소문자와 확장자까지 같게).
+  대표 요청 주소의 키 자리에는 대문자 KEY라고 적습니다. 실제 키는 keys.js 한 곳에만 둡니다.
+-->
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>기획서 : 내 영화 보드</title>
+  <style>
+    :root { --deep: #1f3a68; --line: #d4dbe6; --head: #e8eef7; --bg: #f4f6fa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 20px 28px 40px; background: var(--bg); color: #222; font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif; font-size: 17px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+    header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; border-bottom: 3px solid var(--deep); padding-bottom: 8px; margin-bottom: 16px; }
+    header h1 { font-size: 28px; margin: 0; color: var(--deep); }
+    header p { margin: 0; color: #555; overflow-wrap: anywhere; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+    section { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px 14px; min-width: 0; }
+    section.wide { grid-column: 1 / -1; }
+    h2 { font-size: 20px; margin: 0 0 8px; color: var(--deep); }
+    ul { margin: 0; padding-left: 22px; }
+    p { margin: 4px 0; }
+    .tbl { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 16px; }
+    th, td { border: 1px solid #c9d2e0; padding: 6px 8px; text-align: left; vertical-align: top; }
+    th { background: var(--head); white-space: nowrap; }
+    code { font-family: Consolas, "D2Coding", monospace; font-size: 15px; overflow-wrap: anywhere; }
+    figure { margin: 0; }
+    figure + figure { margin-top: 12px; }
+    figcaption { font-size: 15px; color: #555; margin-top: 4px; }
+    .shot { border: 1px solid #b8c2d2; border-radius: 6px; overflow: hidden; background: #fff; }
+    .shot .bar { background: #e9ecf1; padding: 4px 10px; font-family: Consolas, monospace; font-size: 14px; color: #333; overflow-wrap: anywhere; }
+    figure img { display: block; width: 100%; height: auto; min-height: 140px; max-height: 520px; object-fit: contain; background: repeating-linear-gradient(135deg, #fff 0 10px, #eef1f6 10px 20px); }
+    .sk { display: flex; gap: 12px; }
+    .sk figure { flex: 1; min-width: 0; margin-top: 0; }
+    .todo { background: #fff4cc; border: 1px dashed #b38f00; border-radius: 4px; padding: 0 6px; color: #5c4700; }
+    #todo-left { display: none; background: #fff4cc; border: 2px solid #b38f00; border-radius: 8px; padding: 6px 14px; margin-bottom: 14px; color: #5c4700; font-weight: 700; }
+    @media (max-width: 760px) {
+      body { padding: 14px 14px 30px; }
+      .grid { grid-template-columns: 1fr; }
+      .sk { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <p id="todo-left"></p>
+
+  <header>
+    <h1>기말 프로젝트 기획서</h1>
+    <p>내 영화 보드 / https://03hyunseok04-crypto.github.io/web-final/index(yang).html/</p>
+  </header>
+
+  <div class="grid">
+    <section id="s1">
+      <h2>1. 이름, GitHub 아이디, 사이트 이름</h2>
+      <ul>
+        <li>이름 : 이현석</li>
+        <li>GitHub 아이디 : 03hyunseok04-crypto</li>
+        <li>사이트 이름 : 내 영화 보드</li>
+      </ul>
+    </section>
+
+    <section id="s2">
+      <h2>2. 누구를 위한 사이트와 영화 사이트 계획</h2>
+      <p><b>한 줄</b> : 주말에 볼 영화를 고르고, 고른 영화를 상영하는 가까운 영화관까지 찾고 싶은 친구들</p>
+      <ul>
+        <li>보드 : 지금 상영 중인 영화 카드(포스터, 평점 배지), 제목 검색, 정렬 3가지, 찜과 찜 모두 지우기</li>
+        <li>박스오피스 : 어제의 박스오피스 10편의 순위, 관객 수, 순위 변동과 TMDB의 영화 포스터</li>
+        <li>상세 : 영화 한 편의 개봉일, 평점, 줄거리와 목록에 없던 장르, 상영 시간</li>
+      </ul>
+    </section>
+
+    <section id="s3" class="wide">
+      <h2>3. 플러스원 페이지 : 주변 영화관 찾기</h2>
+      <p>지역 이름(예: 대전 유성구)을 입력하면 그 지역 영화관의 이름, 주소, 전화번호와 카카오맵 링크를 보여 주고, 고른 영화관의 위치를 지도에 표시합니다.</p>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr><th scope="col">API</th><th scope="col">제공기관</th><th scope="col">대표 요청 주소</th><th scope="col">키 이름</th><th scope="col">키 발급 상태</th></tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td>카카오 로컬 API(키워드로 장소 검색)</td>
+            <td>카카오</td>
+            <td><code>KEY</code></td>
+            <td><code>KAKAO_KEY</code></td>
+            <td>받음</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="s4">
+      <h2>4. 주소창 호출 결과</h2>
+      <figure>
+        <div class="shot">
+          <div class="bar"></div>
+          <img src="call.png" alt="주소창 호출 결과">
+        </div>
+        <figcaption>call.png : </figcaption>
+      </figure>
+      <figure>
+        <img src="console.png" alt="콘솔 fetch 성공 화면">
+        <figcaption>console.png :</figcaption>
+      </figure>
+    </section>
+
+    <section id="s5">
+      <h2>5. 화면 스케치</h2>
+      <div class="sk">
+        <figure>
+          <img src="sketch-board.jpg" alt="보드 화면 스케치">
+          <figcaption>보드 : 위에 검색창과 정렬 상자, 아래에 포스터 카드 배치, 카드마다 평점 배지와 하트가 있습니다.</figcaption>
+        </figure>
+        <figure>
+          <img src="sketch-plusone.jpg" alt="플러스원 페이지 스케치">
+          <figcaption>플러스원 페이지 : 위에 지역 입력창과 찾기 버튼, 아래에 지도가 보이고, 그 밑에 영화관 이름, 주소, 전화번호, 지도 링크가 카드로 나옵니다.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="s6">
+      <h2>6. 퍼뜨릴 계획과 받고 싶은 페이지</h2>
+      <ul>
+        <li>누구에게 : 영화를 좋아하는 하는 친구들</li>
+        <li>왜 쓸모 : 보드에서 영화를 고르고 가까운 영화관까지 바로 찾을 수 있어서</li>
+        <li>받고 싶은 페이지 : 영화 OST 찾기, 주변 카페 찾기, 주변 이동 수단 찾기</li>
+      </ul>
+    </section>
+
+    <section id="s7">
+      <h2>7. 13~15주차 일정과 위험, 대안</h2>
+      <ul>
+        <li>일정 : 13주차-스타터를 올리고 키를 넣어 보드, 상세, 박스오피스를 실제 데이터로 완성하고 1차 점검 제출 / 14주차-카카오 로컬 API로 플러스원 페이지를 실제 데이터로 완성하고 동료꺼 주고받기 / 15주차-고지 페이지와 README, 디자인을 다듬고 발표 준비</li>
+        <li>카카오 키 발급이나 호출에 오류가 나면 ⇒ 카카오맵 사용 설정과 REST API 키를 확인하고, 콘솔에서 먼저 시험한 뒤에도 안 되면 다른 장소 검색 API로 바꾼다</li>
+        <li>발표 날 TMDB나 KOBIS에 장애가 나면 ⇒ 사이트 주소 끝에 ?sample=1을 붙여 샘플 모드로 시연한다</li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    // 남은 TODO 상자 수를 화면 맨 위에 알려 줌(다 지우면 띠가 사라짐). 이 script는 지우지 않아도 됩니다
+    const left = document.querySelectorAll(".todo").length;
+    if (left > 0) {
+      const box = document.querySelector("#todo-left");
+      box.textContent = "남은 TODO " + left + "곳 : 노란 점선 상자를 내 내용으로 바꾸세요";
+      box.style.display = "block";
+    }
+  </script>
+</body>
+</html>  
