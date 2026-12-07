@@ -5,17 +5,19 @@
 
 let allStations = [];
 
-// 쓸 API에 맞게 아래 3가지만 맞춰 주세요.
-// 예: const API_BASE_URL = "https://apis.data.go.kr/B551011/KorService2/areaBasedList2";
 const API_BASE_URL = "https://apis.data.go.kr/B551982/pbdo_v2/inf_101_00010001_v2";
 const API_PARAMS = {
-  // 필요 시 공공데이터포털 명세의 필수 파라미터 추가
-  pageNo: "1", 
+  pageNo: "1",
   numOfRows: "100",
-  //_type: "json",
-  lcgvmnInstCd : "3000000000"
+  lcgvmnInstCd: "3000000000"
 };
-const RESPONSE_FORMAT = "json"; // "json" 또는 "xml"
+
+// 실제 응답 항목의 키 이름으로 맞춰 주세요.
+const FIELD_MAP = {
+  nameKeys: ["stationName", "rentNm", "fcltyNm", "title", "name"],
+  addrKeys: ["stationAddr1", "addr", "addr1", "roadAddr", "lnmAddr"],
+  countKeys: ["parkingBikeTotCnt", "rackTotCnt", "bikeCnt", "totCnt"]
+};
 
 function buildApiUrl(key) {
   const parts = ["serviceKey=" + key];
@@ -27,10 +29,13 @@ function buildApiUrl(key) {
 }
 
 function extractRows(res) {
+  // console.log(data)로 확인한 배열 경로가 있다면 여기에 추가하세요.
   const list =
     res?.response?.body?.items?.item ??
     res?.body?.items?.item ??
+    res?.items?.item ??
     res?.items ??
+    res?.data?.items ??
     res?.data ??
     [];
 
@@ -38,6 +43,15 @@ function extractRows(res) {
     return list;
   }
   return list ? [list] : [];
+}
+
+function pickFirstValue(row, keys, fallback) {
+  for (const k of keys) {
+    if (row && row[k] !== undefined && row[k] !== null && String(row[k]).trim() !== "") {
+      return String(row[k]).trim();
+    }
+  }
+  return fallback;
 }
 
 function renderStations(rows) {
@@ -57,18 +71,15 @@ function renderStations(rows) {
   setState(result, "done", "");
 
   const cards = targets.slice(0, 30).map((row) => {
-    const stationName =
-      row.stationName || row.rentNm || row.title || row.name || "대여소 정보 없음";
-    const stationAddr =
-      row.stationAddr1 || row.addr || row.addr1 || row.roadAddr || "주소 정보 없음";
-    const bikeCount =
-      row.parkingBikeTotCnt ?? row.rackTotCnt ?? row.bikeCnt ?? "-";
+    const stationName = pickFirstValue(row, FIELD_MAP.nameKeys, "대여소 정보 없음");
+    const stationAddr = pickFirstValue(row, FIELD_MAP.addrKeys, "주소 정보 없음");
+    const bikeCount = pickFirstValue(row, FIELD_MAP.countKeys, "-");
 
     return (
       '<article class="bike-card">' +
-      "<h2>" + escapeHTML(String(stationName)) + "</h2>" +
-      "<p>위치: " + escapeHTML(String(stationAddr)) + "</p>" +
-      "<p>현황: " + escapeHTML(String(bikeCount)) + "</p>" +
+      "<h2>" + escapeHTML(stationName) + "</h2>" +
+      "<p>위치: " + escapeHTML(stationAddr) + "</p>" +
+      "<p>현황: " + escapeHTML(bikeCount) + "</p>" +
       "</article>"
     );
   });
@@ -86,11 +97,7 @@ async function loadPlusOne() {
   setState(result, "loading", "불러오는 중입니다.");
   try {
     const url = buildApiUrl(key);
-    const data =
-      RESPONSE_FORMAT === "xml"
-        ? await fetchXML(url, "item")
-        : await fetchJSON(url);
-
+    const data = await fetchJSON(url);
     console.log(data);
     allStations = extractRows(data);
     renderStations(allStations);

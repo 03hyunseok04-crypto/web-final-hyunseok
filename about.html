@@ -12,35 +12,44 @@
 
   <main>
     <h1>고지</h1>
-    <!-- TODO 고지: 네 항목을 채웁니다. 제목은 그대로 두고 각 제목 아래에 <p>나 <ul>로 씁니다 -->
 
     <section>
       <h2>출처와 라이선스</h2>
-      <!-- 쓸 것: TMDB 고지 문구(#1 푸터의 문구)와 TMDB 주소(https://www.themoviedb.org),
-           KOBIS(영화진흥위원회 영화관입장권 통합전산망)의 이름과 주소,
-           내 플러스원 API와 PR로 받은 동료 페이지 API의 이름, 제공기관, 이용 조건(라이선스),
-           포스터나 표지, 사진을 어느 API의 이미지 주소로 불러오는지 -->
+      <p>This product uses the TMDB API but is not endorsed or certified by TMDB. 영화 목록, 상세 정보, 포스터는 TMDB(<a href="https://www.themoviedb.org" target="_blank" rel="noopener noreferrer">https://www.themoviedb.org</a>)에서 가져옵니다.</p>
+      <ul>
+        <li>일별 박스오피스는 영화진흥위원회 영화관입장권 통합전산망(KOBIS, <a href="https://www.kobis.or.kr" target="_blank" rel="noopener noreferrer">https://www.kobis.or.kr</a>) 오픈 API에서 가져옵니다.</li>
+        <li>내 플러스원 페이지(<code>pages/kimss07/</code>)는 행정안전부 한국지역정보개발원_(전국 통합데이터) 전국 공영자전거 실시간 정보 API를 사용하며, 제공기관 및 이용 조건은 공공데이터포털과 <code>pages/kimss07/README.md</code>를 따릅니다.</li>
+        <li>PR로 받은 동료 페이지의 API 이름, 제공기관, 이용 조건(라이선스)은 각 페이지 폴더의 <code>README.md</code>에 적혀 있습니다.</li>
+        <li>영화 포스터와 이미지는 TMDB 이미지 주소(<code>https://image.tmdb.org/t/p/</code>)로 불러오며, 플러스원 및 동료 페이지 이미지/표시 항목은 각 API 응답과 <code>README.md</code> 안내를 따릅니다.</li>
+      </ul>
     </section>
 
     <section>
       <h2>키 관리 방법</h2>
-      <!-- 쓸 것(세 가지):
-           1. 키는 keys.js에 적어 저장소에 함께 올립니다(공개). 브라우저가 부르는 키는 어떻게 해도
-              배포 사이트에서 보이기 때문입니다. 플러스원 페이지의 키는 그 폴더의 keys.js에 있습니다.
-           2. 그래서 무료 교육용 키만 씁니다(결제 정보가 연결된 키, 비밀번호, 토큰은 넣지 않음. 학기가 끝나면 재발급 권장).
-           3. 실서비스라면 키를 브라우저에 보내지 않고 서버(백엔드, 서버리스 함수)가 쥐고 대신 호출합니다. -->
+      <ul>
+        <li>키는 <code>keys.js</code>에 적어 저장소에 함께 올립니다(공개). 브라우저가 부르는 키는 어떻게 해도 배포 사이트에서 보이기 때문이며, 내 플러스원 페이지의 키는 <code>pages/kimss07/keys.js</code>에 있습니다.</li>
+        <li>그래서 무료 교육용 키만 씁니다. 결제 정보가 연결된 키, 비밀번호, 토큰은 넣지 않으며, 학기가 끝나면 재발급하는 것을 권장합니다.</li>
+        <li>실서비스라면 키를 브라우저에 보내지 않고 서버(백엔드, 서버리스 함수)가 쥐고 대신 호출합니다.</li>
+      </ul>
     </section>
 
     <section>
       <h2>입력값의 행방</h2>
-      <!-- 쓸 것: 사용자가 입력한 값이 어디로 가는지. 문장 예: 검색어는 TMDB 요청 주소에 담겨 TMDB로 가고 이 사이트에는 저장되지 않음.
-           박스오피스는 어제 날짜만 KOBIS로 보냄. 플러스원과 동료 페이지에 입력하는 값(예: 지역, 음식 이름)이 어느 API로 가는지도 적습니다 -->
+      <ul>
+        <li>보드의 검색어와 상세 조회 요청은 TMDB 요청 주소에 담겨 TMDB로 가며, 이 사이트에는 저장되지 않습니다.</li>
+        <li>박스오피스는 어제 날짜(<code>targetDt</code>)와 인증키를 KOBIS로 보내고, 영화 제목·개봉연도 기준으로 TMDB에서 포스터를 찾습니다.</li>
+        <li>내 플러스원 페이지(<code>pages/kimss07/</code>)의 검색어(지역·대여소명 등)는 불러온 공영자전거 목록을 화면에서 걸러내는 데 쓰이며, 조회 조건은 해당 공공데이터 API 요청 파라미터로 전달됩니다.</li>
+        <li>동료 페이지에 입력하는 값이 어느 API로 가는지는 각 페이지 폴더의 <code>README.md</code>를 확인해 적습니다.</li>
+      </ul>
     </section>
 
     <section>
       <h2>저장값 지우는 법</h2>
-      <!-- 쓸 것: 이 사이트가 브라우저에 저장하는 값과 지우는 법. 문장 예: 찜은 이 브라우저의 localStorage(final-liked)에만 있고 찜 모두 지우기로 지움.
-           동료 페이지가 저장하는 값이 있으면 그 페이지의 README를 보고 함께 적습니다 -->
+      <ul>
+        <li>찜 목록은 이 브라우저의 <code>localStorage</code>(<code>final-liked</code>)에만 저장되며, 보드의 찜 모두 지우기 버튼이나 개발자 도구 저장소 삭제로 지울 수 있습니다.</li>
+        <li>내 플러스원 페이지는 브라우저에 별도 데이터를 저장하지 않습니다.</li>
+        <li>동료 페이지가 브라우저에 저장하는 값이 있으면 해당 페이지의 <code>README.md</code>를 보고 함께 적으며, 필요 시 <code>localStorage</code>/사이트 데이터 삭제로 지웁니다.</li>
+      </ul>
     </section>
   </main>
 
